@@ -9,103 +9,128 @@ import {
   DrawerContent,
   DrawerClose,
 } from "@/components/navigation/drawer";
-import { NAV_LINKS } from "@/lib/data";
+import { NAV_ITEMS } from "@/lib/content";
 import { mergeClasses } from "@/lib/utils";
-import useWindowSize from "@/hooks/use-window-size";
-import useScroll from "@/hooks/use-scroll";
-import Link from "@/components/navigation/link";
 import ThemeSwitcher from "@/components/general/theme-switcher";
-import IconButton from "@/components/general/icon-button";
-import DownloadCV from "@/components/general/download-cv";
-import Typography from "@/components/general/typography";
 
 const Logo = () => (
-  <Typography variant="h3" className="font-bold">
-    {"< Lewis.Dev />"}
-  </Typography>
+  <a href="#hero" className="group inline-flex items-center gap-2">
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-brand font-display text-title-md text-on-brand shadow-sm transition-transform duration-state-change group-hover:scale-105">
+      Q
+    </span>
+    <span className="font-display text-title-lg text-ink">{"< Lewis.Dev />"}</span>
+  </a>
 );
 
-const Header = () => {
-  const scrolled = useScroll(40);
-  const [isOpen, setIsOpen] = useState(false);
-  const size = useWindowSize();
+/** Highlights the nav pill of the section currently in view. */
+const useActiveSection = (ids: string[]) => {
+  const [active, setActive] = useState(ids[0]);
 
-  // close sidebar if open in screen size < 768px
   useEffect(() => {
-    if (size?.width && size?.width > 767 && isOpen) {
-      setIsOpen(false);
-    }
-  }, [size, isOpen]);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return active;
+};
+
+const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const active = useActiveSection(NAV_ITEMS.map((i) => i.href.slice(1)));
+
+  // close the drawer when the viewport grows past the mobile breakpoint
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = () => mq.matches && setIsOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   return (
-    <header
-      className={mergeClasses(
-        "sticky top-0 z-30 w-full border-b border-transparent bg-gray max-md:border-gray-100",
-        scrolled ? "bg-gray/50 backdrop-blur-xl md:border-gray-100" : ""
-      )}
-    >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between p-4 md:px-8">
-        <Link href="/" noCustomization>
-          <Logo />
-        </Link>
-        <div className="hidden items-center gap-6 md:flex">
-          <ul className="flex list-none items-center gap-6">
-            {NAV_LINKS.map((link, index) => (
-              <li key={index}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-          <div className="h-6 w-0.5 bg-gray-100"></div>
-          <div className="flex items-center gap-4">
-            <ThemeSwitcher />
-            {/* <DownloadCV /> */}
-          </div>
-        </div>
+    <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+        <Logo />
 
-        <Drawer open={isOpen} onOpenChange={setIsOpen}>
-          <DrawerTrigger asChild className="flex md:hidden">
-            <IconButton>
-              <Menu />
-            </IconButton>
-          </DrawerTrigger>
-          <DrawerContent>
-            <div className="flex items-center justify-between border-b border-gray-100 p-4">
-              <Logo />
-              <DrawerClose asChild>
-                <IconButton>
-                  <X />
-                </IconButton>
-              </DrawerClose>
-            </div>
-            <div className="border-b border-gray-100 p-4">
-              <ul className="flex list-none flex-col gap-4">
-                {NAV_LINKS.map((link, index) => (
-                  <li key={index}>
-                    <Link
-                      href={link.href}
-                      onClick={() => {
-                        const timeoutId = setTimeout(() => {
-                          setIsOpen(false);
-                          clearTimeout(timeoutId);
-                        }, 500);
-                      }}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 rounded-full border border-line bg-chip p-1 md:flex"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = active === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "true" : undefined}
+                className={mergeClasses(
+                  "rounded-full px-4 py-1.5 font-body text-label-md transition-colors duration-state-change",
+                  isActive
+                    ? "bg-brand text-on-brand"
+                    : "text-ink-variant hover:text-brand-text"
+                )}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden items-center justify-center rounded bg-brand px-4 py-2 font-body text-label-md text-on-brand shadow-sm transition-colors duration-state-change hover:bg-brand-hover sm:inline-flex"
+          >
+            Contact Me
+          </a>
+          <ThemeSwitcher />
+
+          <Drawer open={isOpen} onOpenChange={setIsOpen}>
+            <DrawerTrigger
+              aria-label="Open menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors duration-state-change hover:border-brand md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </DrawerTrigger>
+            <DrawerContent>
+              <div className="flex items-center justify-between border-b border-line bg-card p-4">
+                <Logo />
+                <DrawerClose
+                  aria-label="Close menu"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink"
+                >
+                  <X className="h-5 w-5" />
+                </DrawerClose>
+              </div>
+              <ul className="flex list-none flex-col gap-2 bg-card p-4">
+                {[...NAV_ITEMS, { label: "Contact", href: "#contact" }].map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="block rounded-md border border-line bg-tile px-4 py-3 font-title text-title-md text-ink transition-colors duration-state-change hover:border-brand"
                     >
-                      {link.label}
-                    </Link>
+                      {item.label}
+                    </a>
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="flex flex-col gap-4 p-4">
-              <div className="flex items-center justify-between">
-                <Typography>Switch Theme</Typography>
-                <ThemeSwitcher />
-              </div>
-              {/* <DownloadCV /> */}
-            </div>
-          </DrawerContent>
-        </Drawer>
+            </DrawerContent>
+          </Drawer>
+        </div>
       </div>
     </header>
   );

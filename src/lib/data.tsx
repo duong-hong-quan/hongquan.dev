@@ -238,7 +238,7 @@ export const PROJECTS: ProjectDetails[] = [
     description: "Deep Learning solution for signature verification in financial transactions. Features two AI models (Simple & Enhanced) for different use cases. Built with configurable AI Core Server ready for production deployment.",
     url: "https://www.linkedin.com/in/hongquan0312/details/projects/?profileId=ACoAADljNNEBPzhdxM7xUaJwTyag5ElV03p2aSk",
     previewImage: Signature,
-    technologies: ["Python", "Deep Learning", "CNN", "Flask", "ASP.NET", "Next.js", "Docker", "Kubernetes"],
+    technologies: ["Python", "Deep Learning", "CNN", "Flask", "ASP.NET", "Next.js", "Docker"],
   },
 ];
 

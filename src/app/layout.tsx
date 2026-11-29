@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import { Commissioner, Red_Hat_Display } from "next/font/google";
 import { Metadata } from "next";
 
 import "./globals.css";
@@ -7,7 +7,17 @@ import Header from "@/components/layout/header";
 import { Providers } from "@/lib/providers";
 import Footer from "@/components/layout/footer";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Red_Hat_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Commissioner({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 const title = "Hong Quan | Project Manager & AI Software Engineer";
 const description =
@@ -29,8 +39,8 @@ export const metadata: Metadata = {
   ],
   creator: "Hong Quan",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: light)", color: "#F8F9FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#141416" },
   ],
   openGraph: {
     type: "website",
@@ -89,10 +99,14 @@ export default function RootLayout({
           </Script>
         </head>
       ) : null}
-      <body className={`${inter.className} bg-gray text-gray-600 antialiased`}>
+      <body
+        className={`${display.variable} ${body.variable} bg-page font-body text-ink antialiased`}
+      >
         <Providers>
           <Header />
-          <main className="flex min-h-screen w-full flex-col">{children}</main>
+          <main className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-8">
+            {children}
+          </main>
           <Footer />
         </Providers>
       </body>

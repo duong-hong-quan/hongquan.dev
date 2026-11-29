@@ -1,23 +1,19 @@
 import HeroSection from "@/components/sections/hero";
-import ContactSection from "@/components/sections/contact";
-import AboutMeSection from "@/components/sections/about-me";
-import SkillsSection from "@/components/sections/skills";
-import ExperienceSection from "@/components/sections/experiences";
-import TestimonialsSection from "@/components/sections/testimonials";
-import WorkSection from "@/components/sections/work";
-import WorkflowSection from "@/components/sections/workflow";
+import MarqueeSection from "@/components/sections/marquee";
+import AboutStackSection from "@/components/sections/about-stack";
+import CareerSection from "@/components/sections/career";
+import LifecycleSection from "@/components/sections/lifecycle";
+import ProjectsSection from "@/components/sections/projects";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <AboutMeSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <WorkflowSection />
-      <WorkSection />
-      <TestimonialsSection />
-      <ContactSection />
+      <MarqueeSection />
+      <AboutStackSection />
+      <CareerSection />
+      <LifecycleSection />
+      <ProjectsSection />
     </>
   );
 }

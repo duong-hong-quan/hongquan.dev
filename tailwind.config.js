@@ -24,7 +24,73 @@ module.exports = {
           950: 'rgb(var(--app-gray-950) / <alpha-value>)',
         },
       },
+      // CellphoneS-inspired semantic tokens (values live in globals.css and flip with .dark)
+      colors: {
+        page: 'rgb(var(--c-page) / <alpha-value>)',
+        card: 'rgb(var(--c-card) / <alpha-value>)',
+        tile: 'rgb(var(--c-tile) / <alpha-value>)',
+        chip: 'rgb(var(--c-chip) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        'ink-variant': 'rgb(var(--c-ink-variant) / <alpha-value>)',
+        outline: 'rgb(var(--c-outline) / <alpha-value>)',
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        brand: 'rgb(var(--c-brand) / <alpha-value>)',
+        'brand-hover': 'rgb(var(--c-brand-hover) / <alpha-value>)',
+        'on-brand': 'rgb(var(--c-on-brand) / <alpha-value>)',
+        'brand-text': 'rgb(var(--c-brand-text) / <alpha-value>)',
+        'brand-soft': 'rgb(var(--c-brand-soft) / <alpha-value>)',
+        'on-brand-soft': 'rgb(var(--c-on-brand-soft) / <alpha-value>)',
+        success: 'rgb(var(--c-success) / <alpha-value>)',
+        'success-soft': 'rgb(var(--c-success-soft) / <alpha-value>)',
+        'on-success-soft': 'rgb(var(--c-on-success-soft) / <alpha-value>)',
+        'footer-bg': 'rgb(var(--c-footer-bg) / <alpha-value>)',
+        'footer-ink': 'rgb(var(--c-footer-ink) / <alpha-value>)',
+      },
+      fontFamily: {
+        display: ['var(--font-display)', 'sans-serif'],
+        body: ['var(--font-body)', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      borderRadius: {
+        sm: '4px',
+        DEFAULT: '8px',
+        md: '12px',
+        lg: '16px',
+        xl: '24px',
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionTimingFunction: {
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
       keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        orbit: {
+          from: { transform: 'rotate(0deg)' },
+          to: { transform: 'rotate(360deg)' },
+        },
+        pipeline: {
+          '0%, 100%': { opacity: '0.35', transform: 'scaleX(0.96)' },
+          '50%': { opacity: '1', transform: 'scaleX(1)' },
+        },
         open: {
           '0%': {
             opacity: 1,
@@ -49,6 +115,9 @@ module.exports = {
         },
       },
       animation: {
+        marquee: 'marquee 24s linear infinite',
+        orbit: 'orbit 18s linear infinite',
+        pipeline: 'pipeline 2.4s ease-in-out infinite',
         'drawer-open': 'open 0.3s ease-in-out',
         'drawer-close': 'close 0.3s ease-in-out',
         'waving-hand': 'waving 2s linear 3',
